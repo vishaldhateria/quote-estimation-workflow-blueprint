@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quote-estimation-workflow-blueprint"
+version = "0.1.0"
+description = "Synthetic, auditable RFQ-to-quote workflow reference implementation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["jsonschema>=4.23", "mypy>=1.14", "pytest>=8.3", "ruff>=0.9", "types-jsonschema>=4.23"]
+
+[project.scripts]
+quote-flow = "quote_workflow.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quote_workflow"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "tests"]
