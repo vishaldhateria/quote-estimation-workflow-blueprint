@@ -1,0 +1,17 @@
+{
+  "currency": "USD",
+  "id": "RFQ-001",
+  "items": [
+    {
+      "description": "Synthetic acoustic panel",
+      "quantity": 2,
+      "unit": "each"
+    }
+  ],
+  "requester": {
+    "contact": "buyer@example.invalid",
+    "organization": "Northwind Fabrication Lab"
+  },
+  "state": "received",
+  "version": 1
+}
